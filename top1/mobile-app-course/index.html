@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Курс мобильной разработки с ИИ — МДК 01.03 · 134 часа · Академия ТОП-1</title>
+<meta name="description" content="Предложение директору Академии ТОП-1: курс МДК 01.03 «Разработка мобильных приложений», 134 часа, сквозной проект и ИИ.">
+<style>
+:root{
+  --bg:#FAFBFC; --card:#FFFFFF; --ink:#1F2A37; --muted:#5B6B7C;
+  --accent:#1D6FB5; --accent-soft:#E8F1F9; --green:#2E7D4F; --green-soft:#E9F5EE;
+  --warn:#B56B14; --warn-soft:#FDF4E7; --line:#DDE3EA; --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+
+/* ---------- hero ---------- */
+header.hero{background:linear-gradient(135deg,#1D6FB5 0%,#175A94 100%);color:#fff;padding:44px 0 36px}
+.hero .kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-bottom:10px}
+.hero h1{font-size:30px;line-height:1.2;font-weight:800;margin-bottom:10px}
+.hero p.sub{font-size:16px;opacity:.92;max-width:640px}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:13px;margin-top:16px}
+
+/* ---------- nav ---------- */
+nav.pills{position:sticky;top:0;z-index:50;background:rgba(250,251,252,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.pills .scroller{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:860px;margin:0 auto;scrollbar-width:none}
+nav.pills .scroller::-webkit-scrollbar{display:none}
+nav.pills a{flex:0 0 auto;font-size:13.5px;font-weight:600;color:var(--muted);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;transition:.15s}
+nav.pills a:hover,nav.pills a.active{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+
+/* ---------- sections ---------- */
+section{padding:40px 0 8px}
+section h2{font-size:23px;font-weight:800;margin-bottom:6px;letter-spacing:-.01em}
+section .lead{color:var(--muted);font-size:15px;margin-bottom:18px;max-width:680px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px;margin-bottom:14px}
+.card h3{font-size:16.5px;font-weight:700;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+ul.tick{list-style:none}
+ul.tick li{position:relative;padding-left:22px;margin-bottom:7px;font-size:15px}
+ul.tick li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+ul.tick.green li::before{background:var(--green)}
+ul.dash{list-style:none}
+ul.dash li{position:relative;padding-left:22px;margin-bottom:7px;font-size:14.5px;color:var(--muted)}
+ul.dash li::before{content:"—";position:absolute;left:0;color:var(--warn);font-weight:700}
+.note{background:var(--warn-soft);border:1px solid #EAD8B8;border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:12px}
+.note b{color:var(--warn)}
+.ok{background:var(--accent-soft);border:1px solid #C9DDF0;border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:12px}
+.ok b{color:var(--accent)}
+
+/* ---------- схемы-цепочки ---------- */
+.chain{display:flex;gap:6px;overflow-x:auto;padding:6px 2px 12px;scrollbar-width:thin}
+.chain .step{flex:0 0 auto;background:var(--accent-soft);border:1px solid #CFE1F2;color:var(--accent);font-size:12.5px;font-weight:700;border-radius:12px;padding:10px 12px;min-width:86px;text-align:center;line-height:1.3}
+.chain .step::after{content:"→";margin-left:8px;color:var(--muted);font-weight:700}
+.chain .step:last-child::after{content:""}
+.chain.green .step{background:var(--green-soft);border-color:#CFE8D8;color:var(--green)}
+.chain .step.hl{background:var(--warn-soft);border-color:#EAD8B8;color:var(--warn)}
+
+/* ---------- часы ---------- */
+table.hours{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}
+table.hours th{background:var(--accent);color:#fff;text-align:left;padding:10px 12px;font-size:13.5px}
+table.hours td{padding:10px 12px;border-top:1px solid var(--line)}
+table.hours td.num{text-align:right;font-weight:700;white-space:nowrap}
+table.hours tr.total td{background:var(--accent-soft);font-weight:800;color:var(--accent)}
+table.hours tr.warnrow td{background:var(--warn-soft);color:var(--warn)}
+
+/* ---------- КП timeline ---------- */
+.kp{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+.kp .node{flex:0 0 auto;width:130px;background:var(--card);border:1.5px solid var(--accent);border-radius:14px;padding:12px 10px;text-align:center}
+.kp .node b{display:block;color:var(--accent);font-size:15px;margin-bottom:4px}
+.kp .node span{font-size:12.5px;color:var(--muted);line-height:1.35}
+.kp .arrow{align-self:center;color:var(--muted);font-weight:800}
+.kp .node.final{border-color:var(--green)}.kp .node.final b{color:var(--green)}
+
+/* ---------- steps 1-9 ---------- */
+.ogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ogrid .o{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.ogrid .o b{color:var(--accent);margin-right:4px}
+.ogrid .o.human{background:var(--warn-soft);border-color:#EAD8B8}
+.ogrid .o.human b{color:var(--warn)}
+
+/* ---------- research ---------- */
+.study{border-left:3px solid var(--accent);padding-left:12px;margin-bottom:14px}
+.study h4{font-size:14.5px;color:var(--accent);font-weight:700;margin-bottom:3px}
+.study p{font-size:14px;color:var(--ink)}
+.study.mixed{border-color:var(--warn)}
+.study.mixed h4{color:var(--warn)}
+
+/* ---------- docs ---------- */
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.docs a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14px;color:var(--ink);text-decoration:none;transition:.15s}
+.docs a:hover{border-color:var(--accent);color:var(--accent)}
+.docs a small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+footer{margin-top:44px;background:#12202E;color:#9FB2C4;padding:26px 0;font-size:13.5px}
+footer .wrap a{color:#7FB6E3}
+.top{position:fixed;right:16px;bottom:16px;width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;border:none;font-size:18px;box-shadow:0 4px 14px rgba(29,111,181,.4);cursor:pointer;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.top.show{opacity:1;pointer-events:auto}
+
+@media (max-width:640px){
+  .grid2,.grid3,.docs{grid-template-columns:1fr}
+  .ogrid{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:25px}
+  section h2{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Академия ТОП-1 · предложение директору</div>
+    <h1>Мобильная разработка с ИИ — курс на 134 часа</h1>
+    <p class="sub">МДК 01.03 «Разработка мобильных приложений». Программа и все 134 часа сохранены полностью — меняется способ обучения: студент проходит её, создавая собственное приложение.</p>
+    <span class="badge">18 декабря 2026 · стек: Expo + React Native + TypeScript</span>
+  </div>
+</header>
+
+<nav class="pills" id="nav">
+  <div class="scroller">
+    <a href="#sush">Суть</a>
+    <a href="#result">Результаты</a>
+    <a href="#how">Как устроено</a>
+    <a href="#hours">134 часа</a>
+    <a href="#stack">Стек</a>
+    <a href="#ai">Цикл ИИ</a>
+    <a href="#control">Контроль</a>
+    <a href="#assess">Оценивание</a>
+    <a href="#research">Исследования</a>
+    <a href="#safe">Безопасность</a>
+    <a href="#questions">Вопросы</a>
+    <a href="#docs">Документы</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 1. Суть -->
+<section id="sush">
+  <h2>Суть предложения</h2>
+  <p class="lead">Один абзац, без методологического жаргона.</p>
+  <div class="card">
+    <p style="font-size:16.5px">Содержание и обязательные темы рабочей программы сохраняются. Меняется способ организации обучения: студенты проходят её через создание собственного мобильного приложения. Каждая тема становится необходимым инструментом для следующего этапа проекта. ИИ помогает исследовать, проектировать, реализовывать и проверять решение, но студент остаётся автором задачи: он принимает решения, запускает приложение, проверяет результат и объясняет, как оно устроено.</p>
+    <div class="ok"><b>Это не</b> свободный проект вместо программы и <b>не</b> курс промптов — это те же темы через единый практический контекст.</div>
+  </div>
+</section>
+
+<!-- 2. Результаты -->
+<section id="result">
+  <h2>Два обязательных результата</h2>
+  <p class="lead">Продукт и понимание — отдельно, оба обязательны.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="color:var(--accent)">1. Продукт</h3>
+      <ul class="tick">
+        <li>Работающий учебный MVP приложения</li>
+        <li>Android, iOS и веб — с одного кода</li>
+        <li>Решает понятную задачу конкретного пользователя</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--green)">2. Понимание</h3>
+      <ul class="tick green">
+        <li>Объясняет структуру и ключевой код</li>
+        <li>Проверяет работу, находит и чинит ошибки</li>
+        <li>Выполняет индивидуальное изменение или диагностику</li>
+        <li>Защищает свои решения</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><b>Чего не обещаем:</b> коммерческое production-приложение, публикацию в магазинах для каждого, профессиональный уровень за 134 часа, 100% результат у всех.</div>
+</section>
+
+<!-- 3. Как устроено -->
+<section id="how">
+  <h2>Как устроено обучение</h2>
+  <p class="lead">Два цикла: короткий — для обязательной темы, длинный — для проекта студента.</p>
+  <div class="card">
+    <h3>Короткий цикл темы <span style="font-weight:400;color:var(--muted);font-size:13.5px">(повторяется 23 раза — по разу на строку программы)</span></h3>
+    <div class="chain">
+      <div class="step">Контекст</div><div class="step">Объяснение</div><div class="step">Практика</div><div class="step">Применение</div><div class="step">Проверка</div><div class="step">Объяснение студентом</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Длинный проектный цикл</h3>
+    <div class="chain green">
+      <div class="step">Идея</div><div class="step">Пользователь и проблема</div><div class="step">Требования</div><div class="step">Проектирование</div><div class="step">Разработка</div><div class="step">Тесты</div><div class="step">Обратная связь</div><div class="step">Улучшение</div><div class="step">Демонстрация</div>
+    </div>
+    <p style="font-size:14.5px;color:var(--muted)">Проект даёт смысл и потребность в знаниях. Короткие циклы дают обязательные темы и индивидуальную проверку. <b style="color:var(--ink)">Отличие от «просто PBL»:</b> темы программы проходят последовательно и проверяются по отдельности — проект их не заменяет.</p>
+  </div>
+  <div class="card">
+    <h3>Сквозной проект: своя тема — единый минимум</h3>
+    <div class="grid2">
+      <div>
+        <p style="font-size:14px;font-weight:700;color:var(--accent);margin-bottom:6px">Каждый выбирает тему</p>
+        <ul class="tick" style="font-size:14px">
+          <li>планировщик учебных задач</li>
+          <li>трекер привычки или тренировки</li>
+          <li>каталог мест/книг с поиском</li>
+          <li>приложение события</li>
+          <li>помощник подготовки к экзамену</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-size:14px;font-weight:700;color:var(--green);margin-bottom:6px">Единый минимум у всех (из программы)</p>
+        <ul class="tick green" style="font-size:14px">
+          <li>платформы, среда, структура, чтение кода</li>
+          <li>интерфейс, списки, данные, графика</li>
+          <li>события, модули, навигация, передача данных</li>
+          <li>тестирование, отладка, оптимизация, защита</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note"><b>Ограничения первой версии:</b> без медицинских, финансовых и платёжных данных — только демонстрационные.</div>
+  </div>
+</section>
+
+<!-- 4. Часы -->
+<section id="hours">
+  <h2>134 часа — точная сверка</h2>
+  <p class="lead">Построчно по файлу МДК 01.03.docx: 36 + 98 = 134. Сумма сходится с исходником.</p>
+  <table class="hours">
+    <tr><th>Блок программы</th><th style="text-align:right">Часы</th></tr>
+    <tr><td>Глава 1: платформы, типы, языки, инструменты + ПР №32–33</td><td class="num">36</td></tr>
+    <tr><td>Глава 2: уроки — 6 тем (две по 4 часа)</td><td class="num">32</td></tr>
+    <tr><td>Глава 2: практические работы №34–44 — 11 × 6</td><td class="num">66</td></tr>
+    <tr class="total"><td>ИТОГО МДК 01.03 — 23 занятия</td><td class="num">134 ✓</td></tr>
+    <tr class="warnrow"><td>Консультация (4) + Экзамен (2) — после глав, в подытог не входят</td><td class="num">6 ⚠</td></tr>
+  </table>
+  <div class="note"><b>Неоднозначность исходника:</b> эти 6 часов контроля идут после глав и в 134 не входят (сумма всех строк — 140). Вопрос методисту: входят ли они в общий объём.</div>
+  <div class="card" style="margin-top:14px">
+    <h3>Все темы и практические работы на месте</h3>
+    <p style="font-size:14.5px;color:var(--muted)">Уроки: платформы · типы приложений · языки · инструменты · инструментарий среды · структура приложения · элементы управления · списки · хранение данных · графика. Практические работы №32–44: установка среды · виртуальная машина · эмуляторы и устройства · терминал · новый проект · чтение и комментирование кода · дизайн · подсказки · цветовая индикация · стандартные модули · переключение экранов · передача данных · тестирование и оптимизация. Полная карта соответствия — в документе 02.</p>
+  </div>
+</section>
+
+<!-- 5. Стек -->
+<section id="stack">
+  <h2>Выбор стека: одна основная линия</h2>
+  <p class="lead">Гипотеза проверена по актуальной документации Google и Expo 18 декабря 2026.</p>
+  <div class="grid2">
+    <div class="card" style="border:1.5px solid var(--accent)">
+      <h3 style="color:var(--accent)">Рекомендация: Expo + React Native + TypeScript</h3>
+      <ul class="tick">
+        <li>один проект на Android, iOS и веб</li>
+        <li>быстрый первый запуск: настройка ~20 минут, проверка на телефоне (Expo Go, бесплатно)</li>
+        <li>официальный учебный маршрут работы с AI-агентом</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Альтернатива: Kotlin + Jetpack Compose</h3>
+      <ul class="dash">
+        <li>если Академия требует нативный Android и/или Java/Kotlin как результат</li>
+        <li>Android Studio + Gemini Agent Mode — сильные агентные инструменты</li>
+        <li>два стека параллельно не преподаём</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><b>Честно:</b> программа называет Java, Objective-C, JDK, Android Studio, WebView, Phonegap. Замена на актуальные инструменты сохраняет все образовательные результаты (карта соответствия — документ 02), но требует согласования методкиссионом Академии.</div>
+</section>
+
+<!-- 6. Цикл ИИ -->
+<section id="ai">
+  <h2>Роль ИИ: цикл без «сделай всё»</h2>
+  <p class="lead">Каждое существенное изменение заканчивается запуском и проверкой.</p>
+  <div class="card">
+    <div class="ogrid">
+      <div class="o"><b>1.</b> Задача и контекст</div>
+      <div class="o"><b>2.</b> Критерии готовности</div>
+      <div class="o"><b>3.</b> План агента</div>
+      <div class="o human"><b>4.</b> Проверка плана человеком</div>
+      <div class="o"><b>5.</b> Ограниченное изменение</div>
+      <div class="o"><b>6.</b> Запуск</div>
+      <div class="o"><b>7.</b> Тестирование</div>
+      <div class="o"><b>8.</b> Объяснение</div>
+      <div class="o"><b>9.</b> Фиксация решения и вопроса</div>
+    </div>
+    <div class="ok" style="margin-top:14px"><b>Ступени помощи:</b> вопрос/подсказка → пример → ограниченная генерация кода. Кодогенерация не запрещена — требуется понимание, запуск и проверка.</div>
+    <div class="note"><b>Запрещено:</b> «сделай всё приложение» и сдача без разбора. ИИ не принимает решений об оценке — это преподаватель. Использование ИИ скрывать не нужно: студент ведёт короткую карточку решений и раскрывает вклад на защите.</div>
+  </div>
+</section>
+
+<!-- 7. Контроль -->
+<section id="control">
+  <h2>Проверка понимания: 5 контрольных точек</h2>
+  <p class="lead">Точки идут сразу за практическими работами №32–44 — привязаны к часам программы.</p>
+  <div class="kp">
+    <div class="node"><b>КП1</b><span>среда и выбор платформы</span></div><div class="arrow">→</div>
+    <div class="node"><b>КП2</b><span>структура и чтение кода</span></div><div class="arrow">→</div>
+    <div class="node"><b>КП3</b><span>экраны и события</span></div><div class="arrow">→</div>
+    <div class="node"><b>КП4</b><span>списки, данные, навигация</span></div><div class="arrow">→</div>
+    <div class="node"><b>КП5</b><span>тесты, дефект, оптимизация</span></div><div class="arrow">→</div>
+    <div class="node final"><b>Защита</b><span>консультация 4 ч. + экзамен 2 ч.</span></div>
+  </div>
+  <div class="card">
+    <ul class="tick">
+      <li>На каждой точке — индивидуальное задание или устная проверка, а не «группа сделала».</li>
+      <li>На защите: демонстрация, объяснение выбранного фрагмента кода, разбор тестов и дефекта, вклад ИИ, индивидуальное изменение или диагностика.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8. Оценивание -->
+<section id="assess">
+  <h2>Оценивание: продукт и понимание отдельно</h2>
+  <p class="lead">Красивое приложение без понимания не проходит — и наоборот.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="color:var(--accent)">Ось A · качество продукта</h3>
+      <ul class="tick">
+        <li>работает MVP</li>
+        <li>соответствие требованиям паспорта</li>
+        <li>структура и читаемость кода</li>
+        <li>тесты и найденный дефект</li>
+        <li>зафиксированная оптимизация</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--green)">Ось B · понимание студента</h3>
+      <ul class="tick green">
+        <li>объяснение структуры и кода</li>
+        <li>обоснование решений</li>
+        <li>индивидуальное изменение/диагностика</li>
+        <li>тестирование как мышление</li>
+        <li>честный вклад ИИ и рефлексия</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><b>Правила:</b> ИИ не оценивает · «детекторы ИИ» не используются · официальные баллы и веса — по регламенту Академии (в исходной программе их нет — ничего не выдумываем).</div>
+</section>
+
+<!-- 9. Исследования -->
+<section id="research">
+  <h2>Что показывают исследования</h2>
+  <p class="lead">Проверено 18 декабря 2026. Документации вендоров — про их инструменты, а не одобрение методики.</p>
+  <div class="card">
+    <div class="study">
+      <h4>Albadarin et al., 15.12.2026 · 152 студента</h4>
+      <p>ИИ помогает в отладке сразу, но через 7 недель контрольная группа лучше удержала навыки → уменьшаем подсказки и требуем объяснений.</p>
+    </div>
+    <div class="study">
+      <h4>Wu &amp; Lee, 01.12.2026 · RCT, 106 студентов</h4>
+      <p>Помощник, привязанный к программе курса, отвечает точнее: 7% vs 38% конструкций «вне программы» → привязываем помощника к теме занятия.</p>
+    </div>
+    <div class="study">
+      <h4>Noraset et al., 2026 · 42 участника</h4>
+      <p>Направляющий ассистент (подсказки без готовых решений) лучше свободного чата → ступени помощи вместо выдачи решений.</p>
+    </div>
+    <div class="study mixed">
+      <h4>Lai et al., 03.09.2026 · смешанный результат</h4>
+      <p>AI-отладка не дала преимущества, группа сравнения лучше сдала экзамены → оцениваем продукт и понимание отдельно.</p>
+    </div>
+    <div class="study mixed">
+      <h4>Мета-анализ, arXiv 2026 · 23 исследования</h4>
+      <p>Продуктивность с ИИ значимо выше (g = 0.33), обучение — нет (g = 0.14, не значимо) → быстрый результат ≠ долговременное понимание.</p>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted)">Перенос результатов на Академию ТОП-1 — гипотеза, которую проверит пилот. Полная библиография с датами — в документе 08.</p>
+  </div>
+</section>
+
+<!-- 10. Безопасность -->
+<section id="safe">
+  <h2>Безопасность и равные условия</h2>
+  <p class="lead">Не предполагаем, что у каждого есть платный сервис или личный телефон.</p>
+  <div class="grid3">
+    <div class="card">
+      <h3>Возраст и аккаунты</h3>
+      <ul class="dash">
+        <li>возрастные правила AI-сервисов проверяем до старта: пороги разные — от 13 с согласием родителя до строго 18+</li>
+        <li>предпочтительны управляемые Академией аккаунты</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Данные и секреты</h3>
+      <ul class="dash">
+        <li>демонстрационные данные вместо персональных</li>
+        <li>ключи, токены, пароли — никогда в код, промпты и репозитории</li>
+        <li>раскрытие использования ИИ — норма</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Равное участие</h3>
+      <ul class="dash">
+        <li>нет телефона — устройства Академии, парная работа, эмулятор</li>
+        <li>нет подписки — бесплатные уровни</li>
+        <li>нет интернета/ИИ — заготовки и задачи без агента: занятие не отменяется</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Вопросы -->
+<section id="questions">
+  <h2>Вопросы, которые нужно решить</h2>
+  <p class="lead">Полный список — в документе 10. Здесь ключевые.</p>
+  <div class="card">
+    <ul class="tick" style="font-size:15.5px">
+      <li><b>Возраст и размер группы</b> → выбор разрешённых AI-сервисов.</li>
+      <li><b>Расписание 134 часов:</b> сколько занятий и как считаются 6-часовые блоки.</li>
+      <li><b>Согласование замены инструментов</b> (Expo/TypeScript вместо Java/Android Studio).</li>
+      <li><b>Формы контроля и шкала оценок</b> — в исходной программе их нет.</li>
+      <li><b>Куда входят часы консультации (4) и экзамена (2).</b></li>
+      <li><b>Что считать успешным результатом курса.</b></li>
+    </ul>
+    <div class="note"><b>Вопросы 1–3 блокирующие:</b> без них нельзя утвердить расписание и стек.</div>
+  </div>
+</section>
+
+<!-- 12. Документы -->
+<section id="docs">
+  <h2>Пакет документов</h2>
+  <p class="lead">Сайт дополняет документы, а не заменяет их. Все файлы — в папке <code>top1/mobile-app-course/</code>.</p>
+  <div class="docs">
+    <a href="00_EXECUTIVE_PROPOSAL.md">00 · Предложение директору<small>2–3 страницы без жаргона</small></a>
+    <a href="01_COURSE_CONCEPT.md">01 · Концепция курса<small>методология, стек, проект, границы</small></a>
+    <a href="02_CURRICULUM_MAPPING.md">02 · Карта соответствия<small>каждая строка исходной программы</small></a>
+    <a href="03_134_HOUR_PLAN.md">03 · План 134 часов<small>календарно-тематическое распределение</small></a>
+    <a href="04_TEACHING_METHOD.md">04 · Методика преподавания<small>циклы, роль педагога, fading</small></a>
+    <a href="05_AI_WORKFLOWS_AND_PROMPTS.md">05 · AI-workflows и промпты<small>роли, сценарии, устойчивые промпты</small></a>
+    <a href="06_ASSESSMENT.md">06 · Оценивание<small>доказательства и рубрика</small></a>
+    <a href="07_LESSON_SCENARIOS.md">07 · Сценарии занятий<small>6 уроков с реперными точками</small></a>
+    <a href="08_RESEARCH_AND_SOURCES.md">08 · Исследования и источники<small>библиография с датами проверки</small></a>
+    <a href="09_SETUP_AND_SAFETY.md">09 · Инфраструктура и безопасность<small>устройства, аккаунты, запасные режимы</small></a>
+    <a href="10_QUESTIONS_FOR_ACADEMY.md">10 · Вопросы Академии<small>блокирующие и рабочие вопросы</small></a>
+    <a href="PRESENTATION_FOR_DIRECTOR.pptx">Презентация · PPTX<small>15 слайдов для встречи с директором</small></a>
+    <a href="PRESENTATION_SOURCE.md">Текст презентации<small>слайды и заметки докладчика</small></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:#E8F1F9">МДК 01.03 «Разработка мобильных приложений» · 134 часа · Академия ТОП-1</b></p>
+    <p style="margin-top:6px">Материалы подготовлены 18 декабря 2026 года. Исходные DOCX не изменялись. Все внешние факты проверены по ссылкам в документе 08.</p>
+    <p style="margin-top:6px">Ключевая формула: не «ИИ сделал приложение за студента», а «студент научился организовывать разработку с ИИ, понимать результат и отвечать за его качество».</p>
+  </div>
+</footer>
+
+<button class="top" id="topBtn" aria-label="Наверх">↑</button>
+
+<script>
+// подсветка активного раздела в навигации
+const links = [...document.querySelectorAll('nav.pills a')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+const obs = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if (e.isIntersecting) {
+      const i = secs.indexOf(e.target);
+      links.forEach(l => l.classList.remove('active'));
+      if (i >= 0) links[i].classList.add('active');
+    }
+  });
+}, {rootMargin: '-30% 0px -60% 0px'});
+secs.forEach(s => s && obs.observe(s));
+
+// кнопка «наверх»
+const btn = document.getElementById('topBtn');
+addEventListener('scroll', () => btn.classList.toggle('show', scrollY > 600), {passive: true});
+btn.onclick = () => scrollTo({top: 0, behavior: 'smooth'});
+</script>
+</body>
+</html>
