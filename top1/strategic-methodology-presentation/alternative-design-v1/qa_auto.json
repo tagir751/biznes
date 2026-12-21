@@ -1,0 +1,26 @@
+{
+ "errors": [],
+ "warnings": [],
+ "stats": {
+  "compositions": 27,
+  "slides": 29,
+  "font_sizes": {
+   "min": 15,
+   "max": 72
+  },
+  "modules": {
+   "A": 15,
+   "B": 6,
+   "P": 6,
+   "cover": 1,
+   "toc": 1
+  },
+  "pptx": {
+   "slides": 29,
+   "no_notes": [],
+   "runs": 935,
+   "min_pt": 15.0,
+   "max_pt": 72.0
+  }
+ }
+}
