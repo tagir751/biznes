@@ -1,0 +1,20 @@
+{
+ "errors": [],
+ "warnings": [],
+ "stats": {
+  "compositions": 16,
+  "slides": 16,
+  "font_sizes": {
+   "min": 15,
+   "max": 118
+  },
+  "images": 9,
+  "pptx": {
+   "slides": 16,
+   "no_notes": [],
+   "runs": 327,
+   "min_pt": 15.0,
+   "max_pt": 118.0
+  }
+ }
+}
