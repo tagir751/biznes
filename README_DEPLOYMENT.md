@@ -3,31 +3,38 @@
 Статический сайт комплекта согласования МДК.01.03. Внешних сервисов, сборки
 и зависимостей нет: только HTML, файлы документов и инструкции.
 
+> **Фактическое размещение:** сайт находится в корне репозитория
+> (`index.html` и `downloads/` в корне), поэтому Vercel деплоит его без
+> настройки Root Directory. Ранее сайт лежал в отдельной подпапке, и при
+> деплое корня репозитория главная страница не находилась (404).
+
 ## Параметры проекта Vercel
 
 | Параметр | Значение |
 |---|---|
 | Repository | `tagir751/biznes` |
-| Branch (предварительная проверка) | `arena/3cb98b98-biznes` |
-| Root Directory | `top1/mobile-app-course/approval-site` |
+| Production Branch | `main` |
+| Root Directory | не задаётся (значение по умолчанию — корень репозитория) |
 | Framework Preset | Other |
 | Build Command | отсутствует (сайт статический) |
-| Output Directory | `.` (корневая папка проекта) |
+| Install Command | отсутствует |
+| Output Directory | `.` (корень репозитория) |
 | Node/Python версии | не требуются |
 
-Все страницы и файлы для скачивания находятся внутри выбранной корневой папки:
+Главная страница и файлы для скачивания находятся в корне репозитория:
 `index.html`, `downloads/*`.
 
 ## Порядок подключения
 
 1. В Vercel: **Add New → Project** → выбрать репозиторий `tagir751/biznes`.
-2. Указать ветку `arena/3cb98b98-biznes` для предварительной проверки.
-3. В настройках сборки задать **Root Directory**: `top1/mobile-app-course/approval-site`,
-   **Framework Preset**: Other, оставить пустыми Build Command и Install Command.
+2. Production Branch: `main`.
+3. **Root Directory не трогать** (оставить пустым / по умолчанию),
+   **Framework Preset**: Other, оставить пустыми Build Command
+   и Install Command, Output Directory — по умолчанию.
 4. Deploy. Сайт получит адрес вида `https://<проект>.vercel.app`.
-5. Для постоянной публикации: после отдельного решения владельца репозитория
-   переключить Production Branch проекта на согласованную ветку
-   (та же Root Directory и параметры сборки).
+5. Если проект Vercel уже создан со старым Root Directory на подпапку —
+   вернуть Root Directory в значение по умолчанию (Settings → General)
+   и выполнить **Redeploy** последнего деплоя ветки `main`.
 
 ## Проверка после деплоя
 
@@ -55,8 +62,7 @@
 ## Пересборка документов (при необходимости)
 
 ```bash
-cd top1/mobile-app-course/approval-site
-python3 _build_docs.py   # нужны python-docx, reportlab, pypdf (для проверки)
+python3 _build_docs.py   # запуск из корня репозитория; нужны python-docx, reportlab, pypdf (для проверки)
 ```
 
 Скрипт генерирует DOCX и PDF из общего содержания. Исходный файл программы

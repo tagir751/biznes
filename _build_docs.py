@@ -2,7 +2,7 @@
 """Генерация документов комплекта согласования МДК.01.03 (docs/26).
 
 Один источник содержания -> DOCX (python-docx) + PDF (reportlab, DejaVu).
-Запуск: python3 _build_docs.py  (из папки approval-site)
+Запуск: python3 _build_docs.py  (из корня репозитория; сайт и папка downloads/ находятся здесь же)
 """
 import os
 from docx import Document
