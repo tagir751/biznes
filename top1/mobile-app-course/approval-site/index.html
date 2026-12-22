@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Предлагаемая методика проведения курса МДК.01.03 «Разработка мобильных приложений»: описание организации обучения, результаты, инструменты, вопросы для согласования и документы для скачивания.">
+<title>Методика проведения курса МДК.01.03 «Разработка мобильных приложений»</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --muted: #5b6570;
+    --border: #d9dee5;
+    --accent: #2b5f8e;
+    --accent-dark: #234e73;
+    --accent-soft: #eaf1f7;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+  }
+  header.hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 24px;
+    margin-bottom: 28px;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #c9dcec;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: #16283c;
+  }
+  .lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 16.5px;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .fact {
+    background: var(--accent-soft);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 14px;
+    color: #24425e;
+  }
+  .fact strong { font-size: 15px; }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    line-height: 1.35;
+    color: #16283c;
+  }
+  h3 {
+    margin: 18px 0 8px;
+    font-size: 16.5px;
+    color: var(--accent);
+  }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 7px; }
+  .note {
+    background: #f8f9fb;
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    color: var(--muted);
+    font-size: 15px;
+    border-radius: 0 6px 6px 0;
+    margin: 14px 0 0;
+  }
+  .stages { counter-reset: st; list-style: none; padding: 0; margin: 0; }
+  .stages li {
+    position: relative;
+    padding: 0 0 16px 44px;
+    margin: 0;
+  }
+  .stages li::before {
+    counter-increment: st;
+    content: counter(st);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stages li::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 34px;
+    bottom: 4px;
+    width: 2px;
+    background: var(--border);
+  }
+  .stages li:last-child::after { display: none; }
+  .stages b { display: block; margin-bottom: 2px; }
+  .table-wrap { overflow-x: auto; margin: 0 0 8px; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 560px;
+    font-size: 14.5px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--accent-soft); color: #24425e; font-weight: 600; }
+  .chapters { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .chapter {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    background: #fbfcfd;
+  }
+  .chapter h3 { margin-top: 0; }
+  .chapter .hours {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 2px 10px;
+    margin-bottom: 8px;
+  }
+  .chapter ul { padding-left: 18px; font-size: 14.5px; margin-bottom: 6px; }
+  .chapter .pr { font-size: 14px; color: var(--muted); }
+  .qlist { list-style: none; padding: 0; margin: 0; }
+  .qlist li {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: #fbfcfd;
+  }
+  .qlist b { display: block; color: #16283c; margin-bottom: 4px; }
+  .qlist span { color: var(--muted); font-size: 14.5px; }
+  .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .dl-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    background: #fbfcfd;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dl-card h3 { margin: 0; font-size: 16px; color: #16283c; }
+  .dl-card .meta { font-size: 13.5px; color: var(--muted); margin-top: -4px; }
+  .btn {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: 8px;
+    padding: 10px 16px;
+    transition: background-color .15s ease, border-color .15s ease;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent);
+  }
+  .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .btn-ghost {
+    background: #fff;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+  .btn-ghost:hover { background: var(--accent-soft); }
+  .btn:focus-visible {
+    outline: 3px solid #f2b441;
+    outline-offset: 2px;
+  }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .status-box {
+    background: var(--accent-soft);
+    border: 1px solid #c9dcec;
+    border-radius: 12px;
+    padding: 18px 20px;
+    font-size: 15.5px;
+    color: #24425e;
+    margin-bottom: 20px;
+  }
+  footer {
+    color: var(--muted);
+    font-size: 13.5px;
+    text-align: center;
+    padding-top: 8px;
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 20px 14px 48px; }
+    h1 { font-size: 21px; }
+    h2 { font-size: 18px; }
+    section, header.hero { padding: 18px 16px; border-radius: 10px; }
+    .chapters { grid-template-columns: 1fr; }
+    .stages li { padding-left: 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">Предложение для рассмотрения</span>
+    <h1>Методика проведения курса МДК.01.03 «Разработка мобильных приложений»</h1>
+    <p class="lead">Предлагаемая организация практического прохождения действующей рабочей программы:
+      студент осваивает обязательное содержание через собственный учебный проект, с ранней
+      практической пробой и помощью ИИ-инструментов под контролем преподавателя.</p>
+    <div class="facts">
+      <span class="fact"><strong>134 часа</strong> — расчётный объём дисциплины</span>
+      <span class="fact"><strong>Все темы и работы №32–44</strong> сохраняются</span>
+      <span class="fact"><strong>Для внутреннего рассмотрения</strong> в Академии</span>
+    </div>
+  </header>
+
+  <div class="status-box">
+    <strong>Статус:</strong> предложение для рассмотрения. Не заменяет действующую рабочую
+    программу и вступает в применение только после необходимых согласований.
+  </div>
+
+  <section id="about">
+    <h2>Краткое описание</h2>
+    <p>Действующая рабочая программа дисциплины сохраняется полностью: темы Глав 1 и 2,
+      практические работы №32–44, объём 134 часа. Меняется способ организации занятий.</p>
+    <p>Студент начинает не со списка тем, а с собственной задачи: зачем ему приложение
+      и кому оно нужно. Дальше — первая работающая проба, живое общение группы,
+      регулярная сдача работ, фиксация учебного пути и прохождение обязательного
+      содержания программы через реперные точки. ИИ-инструменты помогают проектировать,
+      объяснять, писать и проверять код; решения о готовности работы принимает преподаватель.</p>
+    <p class="note">Это описание предлагаемой методики конкретного курса, а не новая
+      утверждённая программа и не обещание коммерческого результата.</p>
+  </section>
+
+  <section id="results">
+    <h2>Ожидаемый результат</h2>
+    <p>По итогам курса студент, как ожидается, сможет:</p>
+    <ul>
+      <li>сформулировать назначение мобильного приложения, его пользователя и решаемую задачу;</li>
+      <li>иметь собственный учебный прототип с понятным набором требований;</li>
+      <li>понимать назначение основных элементов и структуру созданного приложения в объёме программы;</li>
+      <li>использовать ИИ для постановки задач, получения предложений по коду и объяснений;</li>
+      <li>запустить и проверить приложение, обнаружить простую ошибку и выполнить ограниченное изменение;</li>
+      <li>объяснить свои решения, результат проверки и вклад ИИ;</li>
+      <li>располагать личными материалами, фиксирующими ход работы и результаты обучения.</li>
+    </ul>
+    <p class="note">Различаются результат продукта — учебный прототип — и результат обучения:
+      понимание того, что и зачем создано, умение проверить и объяснить ключевые элементы.
+      Курс не обещает промышленное приложение, публикацию в магазинах, доход
+      или профессиональную квалификацию за один курс.</p>
+  </section>
+
+  <section id="stages">
+    <h2>Как проходит обучение</h2>
+    <ol class="stages">
+      <li><b>Знакомство и формулирование задачи</b>
+        Добровольная беседа о повседневных задачах и интересах; студент формулирует, для кого
+        приложение, какую пользу оно даёт и по каким признакам можно проверить полезность.
+        Личные и чувствительные сведения не запрашиваются.</li>
+      <li><b>Первая практическая проба</b>
+        С помощью доступного ИИ-инструмента создаётся простой демонстрационный прототип
+        и запускается на телефоне или эмуляторе. Дальше — мокапы и скриншоты
+        с коротким описанием работы и пользы.</li>
+      <li><b>Коммуникация и обратная связь</b>
+        Живое общение группы отделено от структурированной сдачи работ. Каналы выбираются
+        только после одобрения Академией. ИИ может подготовить черновик обратной связи;
+        решение о готовности — за преподавателем.</li>
+      <li><b>Фиксация учебного пути и личное портфолио</b>
+        С первого занятия сохраняются идеи, постановка задачи, наброски и результаты.
+        При допустимых условиях история продолжается в личном репозитории; иначе ведётся
+        в доступном переносимом формате и переносится позже.</li>
+      <li><b>Прохождение программы через реперные точки</b>
+        Обязательные темы и практические работы проходятся через общие контрольные точки;
+        проекты студентов при этом разные и могут меняться. После общего обзора —
+        углубление в интересные области.</li>
+      <li><b>Итоговый результат</b>
+        Защита учебного прототипа: показ приложения, объяснение структуры и решений,
+        проверка работы, указание вклада ИИ и собственных решений. Формы контроля —
+        после согласования.</li>
+    </ol>
+  </section>
+
+  <section id="differences">
+    <h2>Основные отличия от обычной организации курса</h2>
+    <ul>
+      <li><strong>Собственная задача студента</strong> — вход в обучение: сначала «зачем и кому», затем «что и как».</li>
+      <li><strong>Ранняя практическая проба</strong> — работающий прототип уже на первых занятиях, а не в конце курса.</li>
+      <li><strong>Помощь ИИ-инструментов</strong> — при обязательном понимании, проверке и объяснении результатов студентом.</li>
+      <li><strong>Личная история работы</strong> — задачи, версии и решения фиксируются с первого занятия.</li>
+      <li><strong>Общие реперные точки</strong> — единый обязательный минимум программы для каждого студента.</li>
+      <li><strong>Разная глубина углубления</strong> — после общего обзора каждый развивает интересные области; углубление не отменяет минимум.</li>
+    </ul>
+  </section>
+
+  <section id="tools">
+    <h2>Инструменты и условия применения</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Задача</th><th>Возможный инструмент</th><th>Статус или условие</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Обсуждение задач, проектирование, объяснения, код, тесты</td>
+            <td>ИИ-сервис</td>
+            <td>Сервис должен быть разрешён Академией: возраст, доступ, оплата, обработка данных.</td>
+          </tr>
+          <tr>
+            <td>Сборка и разработка приложения</td>
+            <td>Среда разработки</td>
+            <td>Выбор после согласования стека; перечень инструментов исходной программы не заменяется без решения.</td>
+          </tr>
+          <tr>
+            <td>Сборка и проверка приложения</td>
+            <td>Компьютер, смартфон или эмулятор</td>
+            <td>Предусмотрен запасной сценарий без личного смартфона или платного аккаунта.</td>
+          </tr>
+          <tr>
+            <td>Сохранение истории и версий работы</td>
+            <td>Личный репозиторий (GitHub)</td>
+            <td>Вводится при допустимых условиях возраста и правил Академии; иначе — временный переносимый формат. Приватность по умолчанию; репозиторий — инструмент студента, не собственность Академии.</td>
+          </tr>
+          <tr>
+            <td>Живое общение группы</td>
+            <td>Согласованный Академией канал коммуникации</td>
+            <td>Канал определяется вместе с Академией до начала курса.</td>
+          </tr>
+          <tr>
+            <td>Передача самостоятельных работ</td>
+            <td>Утверждённый канал сдачи работ</td>
+            <td>Определяется вместе с Академией; хранение и доступ — по правилам Академии.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Публичность и демонстрация работ — добровольны и требуют необходимых согласий.
+      История работы фиксируется с первого занятия; инструмент хранения выбирается по допустимости условий.</p>
+  </section>
+
+  <section id="program">
+    <h2>Содержание исходной программы</h2>
+    <p>Все темы и все практические работы исходной рабочей программы сохраняются полностью.</p>
+    <div class="chapters">
+      <div class="chapter">
+        <span class="hours">36 часов</span>
+        <h3>Глава 1. Основные платформы и языки разработки мобильных приложений</h3>
+        <ul>
+          <li>Основные платформы, сравнительная характеристика</li>
+          <li>Нативные, веб-, гибридные и кроссплатформенные приложения</li>
+          <li>Основные языки разработки</li>
+          <li>Инструменты разработки</li>
+        </ul>
+        <p class="pr">Практические работы №32–33</p>
+      </div>
+      <div class="chapter">
+        <span class="hours">98 часов</span>
+        <h3>Глава 2. Создание и тестирование модулей для мобильных приложений</h3>
+        <ul>
+          <li>Инструментарий среды разработки; структура приложения</li>
+          <li>Элементы управления; списки; хранение данных; графика</li>
+          <li>Практические работы: эмуляторы, терминал, проект, код, дизайн, события, модули, навигация, данные, тестирование</li>
+        </ul>
+        <p class="pr">Практические работы №34–44</p>
+      </div>
+    </div>
+    <p class="note"><strong>Итого — 134 часа.</strong> Отдельными строками исходной программы
+      указаны «Консультация» (4 часа) и «Экзамен» (2 часа): порядок их учёта в объёме 134 часов
+      уточняется (вопрос 1.1 документа вопросов). Полная таблица соответствия —
+      в документе предлагаемой методики.</p>
+  </section>
+
+  <section id="questions">
+    <h2>Что нужно согласовать</h2>
+    <p>Шесть тематических групп вопросов; полный список с причинами и адресатами —
+      в отдельном документе для скачивания.</p>
+    <ul class="qlist">
+      <li><b>Содержание и объём курса</b>
+        <span>Порядок учёта консультации и экзамена в объёме 134 часов; обязательный минимум
+        по языкам и инструментам; распределение часов по занятиям.</span></li>
+      <li><b>Технологическая организация</b>
+        <span>Допустимый стек разработки; разрешение разработки с помощью ИИ; форма работ
+        №33 и №35; перечень разрешённых ИИ-сервисов.</span></li>
+      <li><b>Оценивание</b>
+        <span>Формы промежуточного и итогового контроля; возможность демонстрации прототипа
+        и индивидуального объяснения в итоговой проверке; правила оценивания.</span></li>
+      <li><b>Коммуникации и обработка работ</b>
+        <span>Официальные каналы общения с несовершеннолетними; допустимость предварительной
+        обработки работ ИИ; хранение материалов.</span></li>
+      <li><b>Аккаунты и цифровое портфолио</b>
+        <span>Личные аккаунты и репозитории по возрасту; приватность, экспорт и удаление;
+        согласия для публичной демонстрации работ.</span></li>
+      <li><b>Технические условия</b>
+        <span>Компьютеры, ОС, права установки, интернет; устройства и эмуляторы;
+        запасной сценарий для студентов без личного смартфона.</span></li>
+    </ul>
+  </section>
+
+  <section id="downloads">
+    <h2>Скачивание документов</h2>
+    <div class="dl-grid">
+      <div class="dl-card">
+        <h3>Исходная рабочая программа МДК.01.03</h3>
+        <p class="meta">DOCX · без изменений, копия исходного файла</p>
+        <a class="btn btn-primary" href="downloads/00_SOURCE_MDK_01_03.docx">Скачать исходную рабочую программу</a>
+      </div>
+      <div class="dl-card">
+        <h3>Предлагаемая методика проведения курса</h3>
+        <p class="meta">PDF и DOCX · описание обучения, результаты, матрица соответствия программе</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="downloads/01_PROPOSED_COURSE_METHOD.pdf">Скачать методику (PDF)</a>
+          <a class="btn btn-ghost" href="downloads/01_PROPOSED_COURSE_METHOD.docx">DOCX</a>
+        </div>
+      </div>
+      <div class="dl-card">
+        <h3>Вопросы для согласования</h3>
+        <p class="meta">PDF и DOCX · шесть групп вопросов с адресатами и условиями блокировки</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="downloads/02_APPROVAL_QUESTIONS.pdf">Скачать вопросы (PDF)</a>
+          <a class="btn btn-ghost" href="downloads/02_APPROVAL_QUESTIONS.docx">DOCX</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="status-box">
+    <strong>Статус:</strong> предложение для рассмотрения. Не заменяет действующую рабочую
+    программу и вступает в применение только после необходимых согласований.
+  </div>
+
+  <footer>
+    Материалы для внутреннего рассмотрения в Академии · Дисциплина МДК.01.03 · 134 часа
+  </footer>
+
+</div>
+</body>
+</html>
