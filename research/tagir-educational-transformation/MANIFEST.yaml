@@ -1,0 +1,67 @@
+# MANIFEST.yaml — машиночитаемая карта досье TAGIR Educational Transformation
+# Версия досье: 0.1 | Дата: 2026-12 | Языки: ru (основной), термины en сохранены
+
+dossier:
+  name: "TAGIR Educational Transformation in the AI Era"
+  version: "0.1"
+  date: "2026-12"
+  purpose: "Интеллектуальное досье бизнес-концепции для внешнего экспертного изучения (человек + ИИ-агенты)"
+  thesis_oneline: "Сопровождение образовательных организаций в трансформации обучения в эпоху ИИ так, чтобы сохранять и развивать глубину, сложность и субъектность образования."
+
+entry_points:
+  human_quick: "00_START_HERE/ONE_PAGE_SUMMARY.md"
+  human_full: "00_START_HERE/PROJECT_THESIS.md"
+  expert_package: "00_START_HERE/FOR_EXPERT.md"
+  ai_agent: "AGENTS.md"
+  evidence: "05_PRACTICE_AND_CASES/EVIDENCE_REGISTER.md"
+
+reading_paths:
+  expert_15min: ["00_START_HERE/ONE_PAGE_SUMMARY.md", "00_START_HERE/FOR_EXPERT.md"]
+  expert_1hour: ["00_START_HERE/PROJECT_THESIS.md", "00_START_HERE/PROJECT_BRIEF.md",
+                 "06_BUSINESS/BUSINESS_MODEL.md", "07_PILOT/PILOT_DESIGN.md"]
+  agent_deep: ["AGENTS.md", "00_START_HERE/PROJECT_THESIS.md",
+               "05_PRACTICE_AND_CASES/EVIDENCE_REGISTER.md", "02_METHOD_AND_VISION/CORE_METHODOLOGY.md",
+               "06_BUSINESS/MARKET_NEEDS.md", "08_RESEARCH/CONTRADICTIONS.md"]
+
+evidence_statuses: [FACT, IMPLEMENTED, TESTED, OBSERVED, HYPOTHESIS, PROPOSAL, UNKNOWN]
+
+sections:
+  - dir: "00_START_HERE/"
+    files: [PROJECT_THESIS.md, ONE_PAGE_SUMMARY.md, PROJECT_BRIEF.md, REVIEW_REQUEST.md, FOR_EXPERT.md, STRENGTHS_WEAKNESSES.md]
+    role: "Вход: смысл, бриф, обращение к эксперту"
+  - dir: "01_EDUCATIONAL_CHALLENGE/"
+    files: [EDUCATION_IN_AI_ERA.md, WHY_CHILDREN_ARE_DIFFERENT.md, TRANSFERABLE_CAPABILITIES.md, EDUCATIONAL_COMPLEXITY.md]
+    role: "Проблема и её границы"
+  - dir: "02_METHOD_AND_VISION/"
+    files: [CORE_METHODOLOGY.md, PEDAGOGICAL_PRINCIPLES.md, SELF_LEARNING_ORGANIZATION.md, HUMAN_AI_COLLABORATION.md, RELATION_TO_EXISTING_APPROACHES.md]
+    role: "Методологическое ядро и связь с мировой практикой"
+  - dir: "03_SERVICE_MODEL/"
+    files: [OFFER.md, CUSTOMER_PROBLEMS.md, IMPLEMENTATION_STAGES.md, TEACHER_DEVELOPMENT.md, CONTINUOUS_SUPPORT.md]
+    role: "Услуга сопровождения трансформации"
+  - dir: "04_TECHNOLOGY/"
+    files: [AI_INFRASTRUCTURE.md, SOFTWARE_ARCHITECTURE.md, AGENT_ROLES.md, HUMAN_RESPONSIBILITY.md]
+    role: "Инфраструктура, не продукт ради продукта"
+  - dir: "05_PRACTICE_AND_CASES/"
+    files: [METOD1.md, ELIF.md, TOP1.md, LESSONS_AND_EXPERIMENTS.md, EVIDENCE_REGISTER.md]
+    role: "Реальная практика и доказательства по каждому кейсу"
+  - dir: "06_BUSINESS/"
+    files: [MARKET_NEEDS.md, CUSTOMER_SEGMENTS.md, BUSINESS_MODEL.md, COMPETITIVE_LANDSCAPE.md, SCALING_HYPOTHESES.md]
+    role: "Рынок, сегменты, модели A-F, альтернативы первого продукта"
+  - dir: "07_PILOT/"
+    files: [PILOT_DESIGN.md, PILOT_METRICS.md, PILOT_RESOURCES.md, GO_NO_GO.md]
+    role: "Проверяемый ограниченный пилот и критерии остановки"
+  - dir: "08_RESEARCH/"
+    files: [GLOBAL_CASES.md, SCIENTIFIC_REFERENCES.md, INDUSTRY_REFERENCES.md, OPEN_QUESTIONS.md, CONTRADICTIONS.md, RESEARCH_REPORT.md]
+    role: "Чужие доказательства, рынок, противоречия, журнал"
+  - dir: "09_AGENT_TASKS/"
+    files: [INDEPENDENT_REVIEW.md, BUSINESS_VALIDATION.md, METHODOLOGY_AUDIT.md, TECHNICAL_AUDIT.md, PILOT_DESIGN_REVIEW.md, SELF_TEST_RESULTS.md]
+    role: "Задания ревью-агентам и самопроверка досье"
+  - dir: "10_DIALOGUE/"
+    files: [QUESTIONS_FOR_EXPERT.md, NEXT_STEPS.md]
+    role: "Вопросы эксперту и дорожная карта диалога"
+
+external_sources:
+  repos: [https://github.com/tagir751/metod1.0, https://github.com/tagir751/ELIFmetod, https://github.com/tagir751/biznes]
+  note: "Исходные репозитории досье не изменяет; ссылки на публичные исследования — в 08_RESEARCH/"
+
+status_tags_definition: "См. AGENTS.md (FACT/IMPLEMENTED/TESTED/OBSERVED/HYPOTHESIS/PROPOSAL/UNKNOWN)"
