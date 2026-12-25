@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Предлагаемая организация обучения в рамках курса «Нейросети для подростков» (13–16 лет): тарифы Base (96 часов) и Pro (80 часов) как отдельные маршруты, проектная работа разных типов, вопросы для согласования и документы для скачивания.">
+<title>Предложение по организации обучения — «Нейросети для подростков» (13–16 лет)</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --muted: #5b6570;
+    --border: #d9dee5;
+    --accent: #2b5f8e;
+    --accent-dark: #234e73;
+    --accent-soft: #eaf1f7;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+  }
+  header.hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 24px;
+    margin-bottom: 28px;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #c9dcec;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: #16283c;
+  }
+  .lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 16.5px;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .fact {
+    background: var(--accent-soft);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 14px;
+    color: #24425e;
+  }
+  .fact strong { font-size: 15px; }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    line-height: 1.35;
+    color: #16283c;
+  }
+  h3 {
+    margin: 18px 0 8px;
+    font-size: 16.5px;
+    color: var(--accent);
+  }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 7px; }
+  .note {
+    background: #f8f9fb;
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    color: var(--muted);
+    font-size: 15px;
+    border-radius: 0 6px 6px 0;
+    margin: 14px 0 0;
+  }
+  .stages { counter-reset: st; list-style: none; padding: 0; margin: 0; }
+  .stages li {
+    position: relative;
+    padding: 0 0 16px 44px;
+    margin: 0;
+  }
+  .stages li::before {
+    counter-increment: st;
+    content: counter(st);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stages li::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 34px;
+    bottom: 4px;
+    width: 2px;
+    background: var(--border);
+  }
+  .stages li:last-child::after { display: none; }
+  .stages b { display: block; margin-bottom: 2px; }
+  .table-wrap { overflow-x: auto; margin: 0 0 8px; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 560px;
+    font-size: 14.5px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--accent-soft); color: #24425e; font-weight: 600; }
+  .chapters { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .chapter {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    background: #fbfcfd;
+  }
+  .chapter h3 { margin-top: 0; }
+  .chapter .hours {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 2px 10px;
+    margin-bottom: 8px;
+  }
+  .chapter ul { padding-left: 18px; font-size: 14.5px; margin-bottom: 6px; }
+  .chapter .pr { font-size: 14px; color: var(--muted); }
+  .qlist { list-style: none; padding: 0; margin: 0; }
+  .qlist li {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: #fbfcfd;
+  }
+  .qlist b { display: block; color: #16283c; margin-bottom: 4px; }
+  .qlist span { color: var(--muted); font-size: 14.5px; }
+  .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .dl-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    background: #fbfcfd;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dl-card h3 { margin: 0; font-size: 16px; color: #16283c; }
+  .dl-card .meta { font-size: 13.5px; color: var(--muted); margin-top: -4px; }
+  .btn {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: 8px;
+    padding: 10px 16px;
+    transition: background-color .15s ease, border-color .15s ease;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent);
+  }
+  .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .btn-ghost {
+    background: #fff;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+  .btn-ghost:hover { background: var(--accent-soft); }
+  .btn:focus-visible {
+    outline: 3px solid #f2b441;
+    outline-offset: 2px;
+  }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .status-box {
+    background: var(--accent-soft);
+    border: 1px solid #c9dcec;
+    border-radius: 12px;
+    padding: 18px 20px;
+    font-size: 15.5px;
+    color: #24425e;
+    margin-bottom: 20px;
+  }
+  footer {
+    color: var(--muted);
+    font-size: 13.5px;
+    text-align: center;
+    padding-top: 8px;
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 20px 14px 48px; }
+    h1 { font-size: 21px; }
+    h2 { font-size: 18px; }
+    section, header.hero { padding: 18px 16px; border-radius: 10px; }
+    .chapters { grid-template-columns: 1fr; }
+    .stages li { padding-left: 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">Предложение для рассмотрения</span>
+    <h1>Предложение по организации обучения в рамках курса «Нейросети для подростков» (13–16 лет)</h1>
+    <p class="lead">Практическая организация действующего курса: подросток решает собственную
+      осмысленную задачу вместе с ИИ и через неё проходит все обязательные модули выбранного
+      тарифа. Тип проекта определяется задачей ученика и не сводится к одному обязательному формату.</p>
+    <div class="facts">
+      <span class="fact"><strong>Base — 96 часов</strong> · 48 уроков · 6 месяцев</span>
+      <span class="fact"><strong>Pro — 80 часов</strong> · 40 уроков · 5 месяцев</span>
+      <span class="fact"><strong>Два отдельных маршрута</strong> · 2 пары в неделю в каждом</span>
+    </div>
+  </header>
+
+  <div class="status-box">
+    <strong>Статус:</strong> предложение для рассмотрения. Не заменяет действующие документы Академии
+    и применяется только после необходимых согласований.
+  </div>
+
+  <section id="about">
+    <h2>Краткое описание</h2>
+    <p>Исходное описание курса сохраняет два тарифа — Base и Pro — как два отдельных маршрута
+      с разной продолжительностью и собственной последовательностью модулей. Объём тарифа Base —
+      96 академических часов, тарифа Pro — 80 академических часов; занятия проходят два раза
+      в неделю парами. Содержание модулей, их практические задания и ожидаемый результат каждого
+      модуля не изменяются.</p>
+    <p>Меняется способ организации обучения: вместо последовательности отвлечённых заданий
+      каждый ученик работает над собственной задачей, а преподаватель ведёт его через обязательные
+      модули тарифа по общим контрольным точкам. Там, где собственная задача тему естественно
+      не покрывает, используется короткая общая практическая работа на нейтральном материале —
+      обязательный минимум осваивает каждый ученик.</p>
+  </section>
+
+  <section id="results">
+    <h2>Ожидаемые результаты</h2>
+    <p>Различаются два результата. <strong>Результат проекта</strong> зависит от выбранной задачи:
+      приложение или AI-помощник, исследование, аналитический отчёт, автоматизация, мультимедийный
+      продукт, прототип или иной уместный результат. <strong>Результат обучения</strong> общий:
+      подросток умеет сформулировать задачу и критерии проверки, выбрать подходящий инструмент,
+      построить и уточнить запрос или инструкцию, проверить ответ, источники и расчёты, заметить
+      ограничения и ошибки, безопасно обращаться с данными, провести тест или сравнение и объяснить
+      собственный вклад.</p>
+    <ul>
+      <li>По тарифу Base демонстрируются: личный протокол безопасной работы, спецификации запросов,
+        текстовый материал с прозрачным путём проверки, визуальная система с проверенными лицензиями,
+        учебный классификатор с тестами, обоснованный выбор сервиса и итоговый проект с защитой.</li>
+      <li>По тарифу Pro демонстрируются: доказанная проблема пользователя, корпус знаний с метаданными,
+        воспроизводимый анализ данных, много-ролевой workflow, рабочий прототип автоматизации,
+        QA-план с критериями готовности, улучшение продукта после UX-тестирования и портфолио-кейс
+        с защитой перед экспертом.</li>
+    </ul>
+    <p>Курс не обещает профессиональную квалификацию, трудоустройство, доход или гарантированное
+      коммерческое качество продукта.</p>
+  </section>
+
+  <section id="stages">
+    <h2>Как проходит обучение</h2>
+    <ol class="stages">
+      <li><b>Входная оценка и персональный маршрут.</b> Определяется уровень по безопасности,
+        промптингу, фактчекингу и данным; пробелы закрываются bridge-заданиями. В Pro дополнительно
+        подтверждаются компетенции артефактами и выбирается проектная роль (product, UX, data или QA).</li>
+      <li><b>Выбор собственной задачи.</b> Ученик определяет, что ему интересно исследовать, улучшить,
+        создать или понять, кому может быть полезен результат и как проверить, что результат получился.
+        Если своей идеи пока нет, преподаватель предлагает безопасные стартовые варианты.</li>
+      <li><b>Первая практическая проба с ИИ.</b> Первый видимый результат: качественный запрос, несколько
+        вариантов, проверка одного утверждения или простой прототип. Цикл «задача → запрос → вариант →
+        проверка → улучшение» становится основой дальнейшей работы.</li>
+      <li><b>Обязательные модули через проект и общие практики.</b> Каждый модуль осваивается в контексте
+        задачи ученика, а если проект тему не покрывает — в короткой общей работе. Освоение подтверждается
+        наблюдаемым свидетельством: артефактом, журналом, тестом, сравнением или объяснением ученика.</li>
+      <li><b>Углубление по сильной стороне.</b> После базового прохождения всех направлений ученик может
+        глубже развиваться в том, что ему интересно: исследование, работа с данными, визуальная коммуникация,
+        проектирование, автоматизация, тестирование или безопасность.</li>
+      <li><b>Итоговая демонстрация.</b> Ученик показывает результат тарифа и объясняет постановку задачи,
+        проверку, ограничения и собственный вклад. Проект по ходу курса можно уточнять или менять без потери
+        подтверждённых результатов модулей.</li>
+    </ol>
+  </section>
+
+  <section id="projects">
+    <h2>Типы проектов: приложение — только один из вариантов</h2>
+    <p>Ученик не обязан создавать мобильное приложение. В зависимости от задачи результатом может быть:</p>
+    <ul>
+      <li>мобильное или веб-приложение, персональный AI-помощник или многошаговый workflow;</li>
+      <li>исследование с доказательным отчётом и проверкой источников;</li>
+      <li>анализ или визуализация данных, учебный классификатор на безопасных данных;</li>
+      <li>no-code автоматизация понятного процесса с ручным подтверждением там, где ошибка дорога;</li>
+      <li>мультимедийный или визуальный продукт, презентация или образовательный материал;</li>
+      <li>иной результат, если он соответствует возрасту, ресурсам и содержанию выбранного тарифа.</li>
+    </ul>
+    <p>Не любой тип проекта одинаково покрывает все модули: недостающие темы закрываются общими
+      практическими работами. В Pro глубину отдельных практик определяет выбранная проектная роль ученика.</p>
+  </section>
+
+  <section id="tariffs">
+    <h2>Два тарифа — два отдельных маршрута</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Параметр</th><th>Base</th><th>Pro</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Академические часы</td><td><strong>96</strong></td><td><strong>80</strong></td></tr>
+          <tr><td>Уроков за курс</td><td>48</td><td>40</td></tr>
+          <tr><td>Длительность</td><td>6 месяцев</td><td>5 месяцев</td></tr>
+          <tr><td>Частота</td><td>2 пары в неделю</td><td>2 пары в неделю</td></tr>
+          <tr><td>Вход</td><td>Модуль 0: проверка базы знаний и личный маршрут с bridge-заданиями</td><td>Подтверждение компетенций артефактами, выбор роли и bridge-план</td></tr>
+          <tr><td>Итог</td><td>Итоговый проект по реальному брифу и защита</td><td>Портфолио-кейс и защита проекта перед экспертом</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Распределение часов по модулям в исходном описании отсутствует и здесь не выдумывается.
+      В исходном описании заключительный блок Pro обозначен вторым номером «8 модуль» — оригинал
+      не исправляется, вопрос вынесен на согласование.</p>
+  </section>
+
+  <section id="tools">
+    <h2>Инструменты, безопасность и условия применения</h2>
+    <p><strong>Роли.</strong> Ученик формулирует задачу, работает с ИИ, проверяет результат и объясняет
+      собственный вклад. Преподаватель ведёт его через обязательные модули и принимает окончательное
+      педагогическое решение. ИИ — рабочий инструмент: он помогает уточнить задачу, предложить варианты,
+      создать черновик и предложить проверки, но его ответ не считается автоматически истинным.</p>
+    <p><strong>История работы.</strong> С первого занятия в разумном объёме сохраняются задача, версии,
+      ключевые запросы и решения, источники, тесты и рефлексия. Личное пространство ученика по умолчанию
+      приватно; публичный показ — только добровольно и при наличии необходимых согласий. Ученик не оценивается
+      по числу запросов, публикаций или внешней видимости.</p>
+    <p><strong>Безопасность.</strong> Используются только сервисы, допущенные Академией для группы 13–16 лет.
+      Настоящие персональные и иные чувствительные данные во внешние ИИ-сервисы не загружаются; для работ
+      и датасетов используются вымышленные, обезличенные или явно разрешённые данные.</p>
+    <p><strong>Коммуникация.</strong> Общение, сдача работ и обратная связь ведутся по каналу,
+      одобренному Академией для этой возрастной группы.</p>
+  </section>
+
+  <section id="questions">
+    <h2>Что нужно согласовать</h2>
+    <p>Отдельный документ «Вопросы для согласования» содержит 33 вопроса в семи группах. Ключевые
+      для запуска решения:</p>
+    <ul>
+      <li>статус Pro относительно Base, подтверждение объёмов тарифов и официальный номер заключительного блока Pro;</li>
+      <li>допустимость индивидуального проекта, его смены и разных типов проектов;</li>
+      <li>список допущенных ИИ-сервисов для 13–16 лет, правила аккаунтов, согласий и лимитов;</li>
+      <li>правила данных, безопасности, авторства, лицензий и согласий на пользовательское тестирование;</li>
+      <li>формы контроля и критерии, применимые к проектам разных типов;</li>
+      <li>официальный канал коммуникации и формат хранения учебной истории;</li>
+      <li>размер группы, оснащение аудиторий и условия парной работы и тестирования.</li>
+    </ul>
+  </section>
+
+  <section id="downloads">
+    <h2>Скачивание документов</h2>
+    <div class="dl-group">
+      <h3>Исходное описание курса</h3>
+      <p>Исходное описание курса «Нейросети для подростков» (13–16 лет), PDF — без изменений, точная копия оригинала.</p>
+      <a class="btn btn-primary" href="downloads/00_SOURCE_NEURAL_NETWORKS_TEENS_13_16.pdf" download>Скачать исходное описание курса (PDF)</a>
+    </div>
+    <div class="dl-group">
+      <h3>Предлагаемая методика</h3>
+      <p>Предложение по организации обучения в рамках курса: два тарифа, проектная работа разных типов,
+        общие контрольные точки и компактная матрица соответствия модулям обоих тарифов.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="downloads/01_PROPOSED_COURSE_METHOD.pdf" download>Скачать методику (PDF)</a>
+        <a class="btn btn-ghost" href="downloads/01_PROPOSED_COURSE_METHOD.docx" download>DOCX</a>
+      </div>
+    </div>
+    <div class="dl-group">
+      <h3>Вопросы для согласования</h3>
+      <p>33 вопроса в семи группах: статус и содержание курса, проектная организация, инструменты и сервисы,
+        данные и безопасность, оценивание, коммуникация и хранение истории, организация и ресурсы.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="downloads/02_APPROVAL_QUESTIONS.pdf" download>Скачать вопросы (PDF)</a>
+        <a class="btn btn-ghost" href="downloads/02_APPROVAL_QUESTIONS.docx" download>DOCX</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="status-box">
+    <strong>Статус:</strong> предложение для рассмотрения. Материалы не заменяют действующие документы
+    Академии и применяются только после необходимых согласований.
+  </div>
+
+  <footer>
+    Материалы для внутреннего рассмотрения в Академии · Курс «Нейросети для подростков» (13–16 лет) ·
+    Base — 96 часов · Pro — 80 часов
+  </footer>
+
+</div>
+</body>
+</html>
